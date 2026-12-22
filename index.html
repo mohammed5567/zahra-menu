@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زهرة كافيه | المنيو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<meta name="description" content="منيو زهرة كافيه: المشروبات الساخنة والمثلجة، العصاير، السموذي، الميلك شيك، الحلو والشيشة بالأسعار.">
+<meta name="theme-color" content="#2A1A12">
+<meta property="og:title" content="زهرة كافيه | المنيو">
+<meta property="og:description" content="المنيو بالأسعار">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --bg:#2A1A12; --bg2:#36231A; --milk:#F1E4D2; --crema:#D9A86C; --mute:#A48B76; }
+  body { background: var(--bg); color: var(--milk); font: 400 17px/1.6 "Readex Pro", sans-serif; }
+  body::before { /* بخار خفيف فوق الفنجان */
+    content:""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(60vmax 40vmax at 50% -10%, #5a382544, transparent 70%);
+  }
+  .hero { min-height: 72svh; align-content: center; gap: 1.4rem; padding: 3rem 1.2rem 2rem; }
+  .bloom { width: 128px; height: 128px; }
+  .bloom .petal { fill: var(--crema); }
+  .bloom .core circle { fill: var(--bg); } .bloom .core .core-ring { fill: var(--crema); }
+  .bloom .ray { stroke: var(--crema); }
+  .tagline { color: var(--mute); font-weight: 300; letter-spacing: .02em; }
+
+  .tabs { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-block: 1px solid #ffffff14; }
+  .tabs-track { padding: .55rem 1rem; gap: 1.3rem; }
+  .tabs a { color: var(--mute); padding: .2rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  .tabs a .t-ar { font-size: .95rem; }
+  .tabs a.on { color: var(--milk); border-color: var(--crema); }
+
+  .menu { max-width: 620px; margin: 0 auto; padding: 0 1.25rem; }
+  .cat { padding: 3.2rem 0 1rem; }
+  .cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+  .cat-head h2 { font: 700 clamp(2.4rem, 9vw, 3.4rem)/1.1 "Aref Ruqaa", serif; color: var(--crema); }
+  .cat-en { font-family: "Readex Pro"; color: var(--mute); font-size: .85rem; font-weight: 300; direction: ltr; }
+  .item { padding: .62rem 0; }
+  .item + .item { border-top: 1px solid #ffffff0d; }
+  .name { font-weight: 400; }
+  .desc { color: var(--mute); font-weight: 300; }
+  .lead { border-bottom: 1px dotted #ffffff30; transform: translateY(-.3em); }
+  .price { color: var(--crema); font-weight: 600; }
+  .foot { color: var(--mute); font-size: .85rem; padding-bottom: 8rem; }
+  .foot-phone { color: var(--crema); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.MENU_NAV = "flower";
+window.MENU_OPTS = { logo: "assets/logo-cream.png", flower: "assets/flower-cream.png", tagline: "قهوة مظبوطة، وقعدة أحلى" };</script>
+<script src="menu-data.js"></script>
+<script src="render.js"></script>
+</body>
+</html>

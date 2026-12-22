@@ -1,0 +1,51 @@
+/* أساس مشترك لكل التصاميم: ترتيب الصفحة + حركة تفتّح الزهرة */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; direction: rtl; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, p { margin: 0; }
+i { font-style: normal; }
+
+.hero { display: grid; justify-items: center; text-align: center; }
+.logo img { width: min(88vw, 520px); height: auto; }
+
+/* الشريط الثابت للأقسام */
+.tabs { position: sticky; top: 0; z-index: 10; }
+.tabs-track { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.tabs-track::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; scroll-snap-align: center; text-decoration: none; display: grid; justify-items: center; }
+.tabs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.t-en { font-size: .68em; opacity: .7; }
+
+.cat { scroll-margin-top: 4.5rem; }
+.item { display: flex; align-items: baseline; gap: .5rem; }
+.nm { display: grid; }
+.desc { font-size: .82em; opacity: .72; }
+.lead { flex: 1; min-width: 1rem; }
+.price { direction: ltr; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price .sep { opacity: .45; margin: 0 .25em; }
+.foot { display: grid; justify-items: center; gap: .6rem; text-align: center; padding: 3rem 1rem 4rem; }
+.foot-flower { width: 34px; opacity: .8; }
+.foot-phone { display: inline-flex; align-items: center; gap: .45em; color: inherit; text-decoration: none; font-weight: 600; font-size: 1.05rem; letter-spacing: .03em; }
+.foot-phone svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* ── تفتّح الزهرة ── */
+.bloom { width: 120px; height: 120px; overflow: visible; }
+.bloom .petal {
+  transform: rotate(0deg) scale(.1);
+  transform-origin: 0 0;
+  transition: transform 1.1s cubic-bezier(.2, .8, .2, 1.15) var(--d);
+}
+.bloom .core { transform: scale(0); transform-origin: 0 0; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1) .75s; }
+.bloom .ray { stroke-width: 2.2; stroke-linecap: round; }
+.ready .bloom .petal { transform: rotate(var(--a)) scale(1); }
+.ready .bloom .core { transform: scale(1); }
+
+.hero .logo, .hero .tagline { opacity: 0; transform: translateY(8px); transition: opacity .8s ease 1s, transform .8s ease 1s; }
+.ready .hero .logo, .ready .hero .tagline { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bloom .petal, .bloom .core, .hero .logo, .hero .tagline { transition: none !important; }
+}
