@@ -24,7 +24,7 @@ window.MENU = {
       { name: "إسبريسو دبل", prices: [55] },
       { name: "ماكياتو", prices: [55] },
       { name: "أمريكانو", prices: [70] },
-      { name: "أفوجاتو", prices: [75] },
+      { name: "أفوجاتو إسبريسو", prices: [75] },
       { name: "لاتيه", prices: [75] },
       { name: "كابتشينو", prices: [80] },
       { name: "موكا", prices: [80] },
@@ -73,7 +73,7 @@ window.MENU = {
       { name: "بطيخ نعناع", prices: [90] },
       { name: "ريد إكسبلوجن", desc: "مكس فراولة وبطيخ", prices: [90] },
       { name: "كيوي", prices: [95] },
-      { name: "أفوكادو", prices: [95] }
+      { name: "أفوكادو فريش", prices: [95] }
     ]},
     { id: "smoothie", ar: "سموذي", en: "Smoothies", items: [
       { name: "كيوي", prices: [80] },
